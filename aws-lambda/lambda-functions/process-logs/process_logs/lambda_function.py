@@ -1,4 +1,4 @@
-## Copyright 2021 Stroz Friedberg, LLC, An Aon Company
+## Copyright 2025 LevelBlue
 ##
 ## Licensed under the Apache License, Version 2.0 (the "License");
 ## you may not use this file except in compliance with the License.
@@ -34,7 +34,7 @@ def lambda_handler(event, context) -> int:
     object_key = event["Records"][0]["s3"]["object"]["key"]
 
     print(f"::: INFO: Object {object_key} upload to bucket {bucket_name}")
-    
+
     ## Process new S3 object
 
     return 0
