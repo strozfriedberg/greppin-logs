@@ -1,4 +1,4 @@
-## Copyright 2021 Stroz Friedberg, LLC, An Aon Company
+## Copyright 2025 LevelBlue
 ##
 ## Licensed under the Apache License, Version 2.0 (the "License");
 ## you may not use this file except in compliance with the License.
@@ -43,7 +43,7 @@ class LogsStack(cdk.Stack):
             bucket_name=bucket_name,
             versioned=True,
         )
-        
+
         code_path = (Path(__file__)
             .parents[2]
             .joinpath('lambda-functions', 'process-logs', 'process_logs').resolve())
@@ -65,7 +65,7 @@ class LogsStack(cdk.Stack):
         )
         # Grant the lambda function execution role read access to the bucket
         self.bucket.grant_read(self.lambda_function)
-        
+
         # Trigger the lambda every time an object is uploaded to the bucket
         self.notification = s3_notify.LambdaDestination(self.lambda_function)
         self.notification.bind(self, self.bucket)
